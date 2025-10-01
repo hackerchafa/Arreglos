@@ -1,0 +1,22 @@
+{
+  "name": "arreglos",
+  "version": "1.0.0",
+  "description": "Proyecto de ejercicios de arreglos con frontend y backend",
+  "main": "backend/app.js",
+  "scripts": {
+    "start": "node backend/app.js",
+    "dev": "nodemon backend/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["arrays", "javascript", "ejercicios", "fullstack"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

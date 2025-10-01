@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Arreglos</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <link rel="stylesheet" href="../src/styles/ejercicio.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="breadcrumb">
+                    <a href="../index.html" class="breadcrumb-link">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver a ejercicios
+                    </a>
+                </div>
+                <h1 class="exercise-title">
+                    <span class="exercise-number">02</span>
+                    Ejercicio 2
+                </h1>
+                <p class="exercise-subtitle">Descripción del ejercicio pendiente</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="exercise-layout">
+                <section class="input-panel">
+                    <div class="panel-card">
+                        <h3 class="panel-title">
+                            <i class="fas fa-keyboard"></i>
+                            Datos de Entrada
+                        </h3>
+                        
+                        <div class="input-group">
+                            <label for="arrayInput" class="input-label">
+                                Ingresa los elementos del arreglo (separados por comas):
+                            </label>
+                            <textarea 
+                                id="arrayInput" 
+                                class="array-input" 
+                                placeholder="Ejemplo: 1, 2, 3, 4, 5"
+                                rows="4"
+                            ></textarea>
+                            <small class="input-hint">
+                                💡 Puedes ingresar números, texto o una mezcla. Ejemplo: "1, hello, 3, world, 5"
+                            </small>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="ejecutarBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Ejecutar
+                            </button>
+                            <button id="limpiarBtn" class="btn btn-secondary">
+                                <i class="fas fa-trash"></i>
+                                Limpiar
+                            </button>
+                            <button id="ejemploBtn" class="btn btn-info">
+                                <i class="fas fa-lightbulb"></i>
+                                Ejemplo
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="output-panel">
+                    <div class="panel-card">
+                        <h3 class="panel-title">
+                            <i class="fas fa-chart-line"></i>
+                            Resultado
+                        </h3>
+                        
+                        <div id="resultadoContainer" class="resultado-container">
+                            <div class="placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <p>Presiona "Ejecutar" para ver el resultado</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="description-section">
+                <div class="description-card">
+                    <h3>
+                        <i class="fas fa-info-circle"></i>
+                        Descripción del Ejercicio
+                    </h3>
+                    <div id="descripcionContent" class="description-content">
+                        <p>Cargando descripción...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Procesando...</p>
+        </div>
+    </div>
+
+    <script src="../src/js/api.js"></script>
+    <script src="../src/js/ejercicio-template.js"></script>
+    <script>
+        // Configuración específica para el ejercicio 2
+        window.EJERCICIO_ID = 2;
+    </script>
+</body>
+</html>

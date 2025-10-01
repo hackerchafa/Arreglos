@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔢 Ejercicios de Arreglos</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-code"></i>
+                    Ejercicios de Arreglos
+                </h1>
+                <p class="subtitle">Practica y mejora tus habilidades con arrays en JavaScript</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Información del Proyecto -->
+            <section class="info-section">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>¿Qué encontrarás aquí?</h3>
+                        <p>Una colección completa de ejercicios prácticos diseñados para mejorar tu comprensión y manejo de arreglos en JavaScript.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid de Ejercicios -->
+            <section class="exercises-section">
+                <h2 class="section-title">
+                    <i class="fas fa-list-ul"></i>
+                    Lista de Ejercicios
+                </h2>
+                
+                <div class="exercises-grid" id="exercisesGrid">
+                    <!-- Los ejercicios se cargarán dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Cargando ejercicios...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Proyecto de Arreglos. Desarrollado con ❤️ y JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="src/js/api.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>
