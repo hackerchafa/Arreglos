@@ -3,11 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 5 - Arreglos</title>
+    <title>Ejercicio 5 - Matriz 5x10</title>
     <link rel="stylesheet" href="../src/styles/main.css">
     <link rel="stylesheet" href="../src/styles/ejercicio.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .matrix-table th,
+        .matrix-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .matrix-table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        .matrix-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .matrix-table tr:hover {
+            background-color: #e0e7ff;
+        }
+        .array-result {
+            margin: 15px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            color: white;
+        }
+        .array-result h4 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+        .array-values {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 4px;
+            word-wrap: break-word;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            padding: 15px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .stat-card h5 {
+            margin: 0 0 5px 0;
+            color: #4b5563;
+            font-size: 14px;
+        }
+        .stat-card p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -21,9 +89,9 @@
                 </div>
                 <h1 class="exercise-title">
                     <span class="exercise-number">05</span>
-                    Ejercicio 5
+                    Matriz 5x10 - Sumas y Promedios
                 </h1>
-                <p class="exercise-subtitle">Descripción del ejercicio pendiente</p>
+                <p class="exercise-subtitle">Genera matriz aleatoria y calcula sumas/promedios por filas y columnas</p>
             </div>
         </div>
     </header>
@@ -35,36 +103,27 @@
                     <div class="panel-card">
                         <h3 class="panel-title">
                             <i class="fas fa-keyboard"></i>
-                            Datos de Entrada
+                            Configuración
                         </h3>
                         
                         <div class="input-group">
-                            <label for="arrayInput" class="input-label">
-                                Ingresa los elementos del arreglo (separados por comas):
+                            <label class="input-label">
+                                <i class="fas fa-random"></i>
+                                Opciones de Matriz
                             </label>
-                            <textarea 
-                                id="arrayInput" 
-                                class="array-input" 
-                                placeholder="Ejemplo: 1, 2, 3, 4, 5"
-                                rows="4"
-                            ></textarea>
-                            <small class="input-hint">
-                                💡 Puedes ingresar números, texto o una mezcla. Ejemplo: "1, hello, 3, world, 5"
-                            </small>
+                            <p style="margin: 10px 0; color: #6b7280; font-size: 14px;">
+                                Genera automáticamente una matriz 5x10 con números aleatorios entre 1 y 9.
+                            </p>
                         </div>
 
                         <div class="action-buttons">
-                            <button id="ejecutarBtn" class="btn btn-primary">
-                                <i class="fas fa-play"></i>
-                                Ejecutar
+                            <button id="generarBtn" class="btn btn-primary">
+                                <i class="fas fa-dice"></i>
+                                Generar Matriz Aleatoria
                             </button>
                             <button id="limpiarBtn" class="btn btn-secondary">
                                 <i class="fas fa-trash"></i>
                                 Limpiar
-                            </button>
-                            <button id="ejemploBtn" class="btn btn-info">
-                                <i class="fas fa-lightbulb"></i>
-                                Ejemplo
                             </button>
                         </div>
                     </div>
@@ -74,13 +133,13 @@
                     <div class="panel-card">
                         <h3 class="panel-title">
                             <i class="fas fa-chart-line"></i>
-                            Resultado
+                            Resultados
                         </h3>
                         
                         <div id="resultadoContainer" class="resultado-container">
                             <div class="placeholder">
-                                <i class="fas fa-play-circle"></i>
-                                <p>Presiona "Ejecutar" para ver el resultado</p>
+                                <i class="fas fa-dice"></i>
+                                <p>Presiona "Generar Matriz Aleatoria" para comenzar</p>
                             </div>
                         </div>
                     </div>
@@ -93,11 +152,152 @@
                         <i class="fas fa-info-circle"></i>
                         Descripción del Ejercicio
                     </h3>
-                    <div id="descripcionContent" class="description-content">
-                        <p>Cargando descripción...</p>
+                    <div class="description-content">
+                        <p><strong>Objetivo:</strong> Generar una matriz de 5 filas × 10 columnas con números aleatorios y calcular:</p>
+                        <ul>
+                            <li><strong>Arreglo A:</strong> Suma de cada fila (5 valores)</li>
+                            <li><strong>Arreglo B:</strong> Promedio de cada fila (5 valores)</li>
+                            <li><strong>Arreglo C:</strong> Suma de cada columna (10 valores)</li>
+                            <li><strong>Arreglo D:</strong> Promedio de cada columna (10 valores)</li>
+                        </ul>
+                        <p><strong>Ejemplo:</strong> Si la primera fila es [2, 4, 5, 1, 2, 1, 1, 4, 4, 2], entonces:</p>
+                        <ul>
+                            <li>A[0] = 26 (suma de la fila)</li>
+                            <li>B[0] = 2.6 (promedio de la fila)</li>
+                        </ul>
                     </div>
                 </div>
             </section>
+        </div>
+    </main>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Generando matriz...</p>
+        </div>
+    </div>
+
+    <script src="../src/js/api.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const resultadoContainer = document.getElementById('resultadoContainer');
+        const generarBtn = document.getElementById('generarBtn');
+        const limpiarBtn = document.getElementById('limpiarBtn');
+
+        generarBtn.addEventListener('click', generarMatriz);
+        limpiarBtn.addEventListener('click', limpiar);
+
+        async function generarMatriz() {
+            try {
+                loadingOverlay.classList.add('active');
+                
+                const response = await fetch(`${API_BASE}/ejercicio5/ejecutar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ generarAleatoria: true })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    mostrarResultado(data.output);
+                } else {
+                    mostrarError(data.error);
+                }
+            } catch (error) {
+                mostrarError('Error de conexión: ' + error.message);
+            } finally {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+
+        function mostrarResultado(output) {
+            const { matriz, A, B, C, D } = output;
+
+            let html = '<div class="success-result">';
+            
+            // Mostrar la matriz
+            html += '<h4><i class="fas fa-table"></i> Matriz Generada (5 × 10)</h4>';
+            html += '<table class="matrix-table">';
+            html += '<thead><tr><th>Fila</th>';
+            for (let i = 1; i <= 10; i++) {
+                html += `<th>Col ${i}</th>`;
+            }
+            html += '</tr></thead><tbody>';
+            
+            matriz.forEach((fila, idx) => {
+                html += `<tr><td><strong>Fila ${idx + 1}</strong></td>`;
+                fila.forEach(val => {
+                    html += `<td>${val}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+
+            // Arreglo A (Sumas por fila)
+            html += '<div class="array-result" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">';
+            html += '<h4><i class="fas fa-plus-circle"></i> Arreglo A - Sumas por Fila</h4>';
+            html += `<div class="array-values">[${A.join(', ')}]</div>`;
+            html += '</div>';
+
+            // Arreglo B (Promedios por fila)
+            html += '<div class="array-result" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">';
+            html += '<h4><i class="fas fa-chart-bar"></i> Arreglo B - Promedios por Fila</h4>';
+            html += `<div class="array-values">[${B.join(', ')}]</div>`;
+            html += '</div>';
+
+            // Arreglo C (Sumas por columna)
+            html += '<div class="array-result" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">';
+            html += '<h4><i class="fas fa-plus-circle"></i> Arreglo C - Sumas por Columna</h4>';
+            html += `<div class="array-values">[${C.join(', ')}]</div>`;
+            html += '</div>';
+
+            // Arreglo D (Promedios por columna)
+            html += '<div class="array-result" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">';
+            html += '<h4><i class="fas fa-chart-bar"></i> Arreglo D - Promedios por Columna</h4>';
+            html += `<div class="array-values">[${D.join(', ')}]</div>`;
+            html += '</div>';
+
+            // Estadísticas
+            const sumaTotal = A.reduce((a, b) => a + b, 0);
+            const promedioGeneral = (sumaTotal / 50).toFixed(2);
+            const maxFila = Math.max(...A);
+            const minFila = Math.min(...A);
+
+            html += '<div class="stats-grid">';
+            html += `<div class="stat-card"><h5>Suma Total</h5><p>${sumaTotal}</p></div>`;
+            html += `<div class="stat-card"><h5>Promedio General</h5><p>${promedioGeneral}</p></div>`;
+            html += `<div class="stat-card"><h5>Fila con Mayor Suma</h5><p>${maxFila}</p></div>`;
+            html += `<div class="stat-card"><h5>Fila con Menor Suma</h5><p>${minFila}</p></div>`;
+            html += '</div>';
+
+            html += '</div>';
+            
+            resultadoContainer.innerHTML = html;
+        }
+
+        function mostrarError(mensaje) {
+            resultadoContainer.innerHTML = `
+                <div class="error-result">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>${mensaje}</p>
+                </div>
+            `;
+        }
+
+        function limpiar() {
+            resultadoContainer.innerHTML = `
+                <div class="placeholder">
+                    <i class="fas fa-dice"></i>
+                    <p>Presiona "Generar Matriz Aleatoria" para comenzar</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
         </div>
     </main>
 
