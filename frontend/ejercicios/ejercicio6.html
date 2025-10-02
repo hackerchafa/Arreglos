@@ -3,98 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 6 - Análisis de Ventas</title>
+    <title>Ejercicio 6 - Arreglos</title>
     <link rel="stylesheet" href="../src/styles/main.css">
     <link rel="stylesheet" href="../src/styles/ejercicio.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        .sales-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 13px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .sales-table th,
-        .sales-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: center;
-        }
-        .sales-table th {
-            background-color: #10b981;
-            color: white;
-            font-weight: 600;
-        }
-        .sales-table tr:nth-child(even) {
-            background-color: #f9fafb;
-        }
-        .sales-table tr:hover {
-            background-color: #d1fae5;
-        }
-        .sales-table input {
-            width: 60px;
-            padding: 5px;
-            border: 1px solid #d1d5db;
-            border-radius: 4px;
-            text-align: center;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-        .stat-box {
-            padding: 20px;
-            border-radius: 10px;
-            color: white;
-            text-align: center;
-        }
-        .stat-box h4 {
-            margin: 0 0 10px 0;
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .stat-box p {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 700;
-        }
-        .stat-box small {
-            display: block;
-            margin-top: 5px;
-            font-size: 12px;
-            opacity: 0.8;
-        }
-        .day-sales {
-            margin: 20px 0;
-            padding: 20px;
-            background: #f3f4f6;
-            border-radius: 8px;
-        }
-        .day-sales h4 {
-            margin: 0 0 15px 0;
-            color: #374151;
-        }
-        .day-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px;
-            margin: 5px 0;
-            background: white;
-            border-radius: 6px;
-            border-left: 4px solid #10b981;
-        }
-        .day-item strong {
-            color: #1f2937;
-        }
-        .day-item span {
-            color: #10b981;
-            font-weight: 600;
-        }
-    </style>
 </head>
 <body>
     <header class="header">
@@ -108,13 +21,12 @@
                 </div>
                 <h1 class="exercise-title">
                     <span class="exercise-number">06</span>
-                    Análisis de Ventas Mensuales
+                    Ejercicio 6
                 </h1>
-                <p class="exercise-subtitle">Analiza ventas anuales: mínima, máxima, total y ventas por día</p>
+                <p class="exercise-subtitle">Descripción del ejercicio pendiente</p>
             </div>
         </div>
     </header>
-
     <main class="main">
         <div class="container">
             <div class="exercise-layout">
@@ -122,266 +34,52 @@
                     <div class="panel-card">
                         <h3 class="panel-title">
                             <i class="fas fa-keyboard"></i>
-                            Ingresar Ventas (12 meses × 5 días)
+                            Datos de Entrada
                         </h3>
-                        
                         <div class="input-group">
-                            <label class="input-label">
-                                <i class="fas fa-table"></i>
-                                Tabla de Ventas
+                            <label for="arrayInput" class="input-label">
+                                Ingresa los elementos del arreglo (separados por comas):
                             </label>
-                            <p style="margin: 10px 0; color: #6b7280; font-size: 14px;">
-                                Ingresa las ventas para cada mes (filas) y día de la semana (columnas).
-                            </p>
-                            
-                            <div id="salesTableContainer"></div>
+                            <textarea id="arrayInput" class="array-input" placeholder="Ejemplo: 1, 2, 3, 4, 5" rows="4"></textarea>
+                            <small class="input-hint">💡 Puedes ingresar números, texto o una mezcla. Ejemplo: "1, hello, 3, world, 5"</small>
                         </div>
-
                         <div class="action-buttons">
-                            <button id="analizarBtn" class="btn btn-primary">
-                                <i class="fas fa-chart-line"></i>
-                                Analizar Ventas
-                            </button>
-                            <button id="ejemploBtn" class="btn btn-info">
-                                <i class="fas fa-lightbulb"></i>
-                                Cargar Ejemplo
-                            </button>
-                            <button id="limpiarBtn" class="btn btn-secondary">
-                                <i class="fas fa-trash"></i>
-                                Limpiar
-                            </button>
+                            <button id="ejecutarBtn" class="btn btn-primary"><i class="fas fa-play"></i>Ejecutar</button>
+                            <button id="limpiarBtn" class="btn btn-secondary"><i class="fas fa-trash"></i>Limpiar</button>
+                            <button id="ejemploBtn" class="btn btn-info"><i class="fas fa-lightbulb"></i>Ejemplo</button>
                         </div>
                     </div>
                 </section>
-
                 <section class="output-panel">
                     <div class="panel-card">
-                        <h3 class="panel-title">
-                            <i class="fas fa-chart-bar"></i>
-                            Análisis de Resultados
-                        </h3>
-                        
+                        <h3 class="panel-title"><i class="fas fa-chart-line"></i>Resultado</h3>
                         <div id="resultadoContainer" class="resultado-container">
                             <div class="placeholder">
-                                <i class="fas fa-chart-line"></i>
-                                <p>Ingresa las ventas y presiona "Analizar Ventas"</p>
+                                <i class="fas fa-play-circle"></i>
+                                <p>Presiona "Ejecutar" para ver el resultado</p>
                             </div>
                         </div>
                     </div>
                 </section>
             </div>
-
             <section class="description-section">
                 <div class="description-card">
-                    <h3>
-                        <i class="fas fa-info-circle"></i>
-                        Descripción del Ejercicio
-                    </h3>
-                    <div class="description-content">
-                        <p><strong>Objetivo:</strong> Analizar una tabla de ventas de 12 meses × 5 días de la semana.</p>
-                        <ul>
-                            <li><strong>Venta Mínima:</strong> Encuentra la venta más baja y su ubicación (mes y día)</li>
-                            <li><strong>Venta Máxima:</strong> Encuentra la venta más alta y su ubicación (mes y día)</li>
-                            <li><strong>Venta Total:</strong> Suma de todas las ventas del año</li>
-                            <li><strong>Ventas por Día:</strong> Suma de ventas por cada día de la semana (Lunes a Viernes)</li>
-                        </ul>
-                        <p><strong>Ejemplo:</strong> Si Enero tiene ventas [5, 16, 10, 12, 24], contribuye $67 al total.</p>
+                    <h3><i class="fas fa-info-circle"></i>Descripción del Ejercicio</h3>
+                    <div id="descripcionContent" class="description-content">
+                        <p>Cargando descripción...</p>
                     </div>
                 </div>
             </section>
         </div>
     </main>
-
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-content">
             <div class="spinner"></div>
-            <p>Analizando ventas...</p>
+            <p>Procesando...</p>
         </div>
     </div>
-
     <script src="../src/js/api.js"></script>
-    <script>
-        const API_BASE = 'http://localhost:3000/api';
-        const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
-                       'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-        const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
-        
-        const EJEMPLO_MATRIZ = [
-            [5, 16, 10, 12, 24],
-            [40, 55, 10, 11, 18],
-            [15, 41, 78, 14, 51],
-            [35, 22, 81, 15, 12],
-            [50, 12, 71, 10, 20],
-            [70, 40, 60, 28, 22],
-            [50, 50, 50, 36, 25],
-            [40, 70, 40, 11, 20],
-            [20, 20, 30, 12, 18],
-            [10, 40, 32, 13, 16],
-            [50, 3, 24, 15, 82],
-            [40, 46, 15, 46, 22]
-        ];
-
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        const resultadoContainer = document.getElementById('resultadoContainer');
-        const analizarBtn = document.getElementById('analizarBtn');
-        const ejemploBtn = document.getElementById('ejemploBtn');
-        const limpiarBtn = document.getElementById('limpiarBtn');
-        const salesTableContainer = document.getElementById('salesTableContainer');
-
-        // Inicializar tabla
-        crearTablaVentas();
-
-        analizarBtn.addEventListener('click', analizarVentas);
-        ejemploBtn.addEventListener('click', cargarEjemplo);
-        limpiarBtn.addEventListener('click', limpiarTodo);
-
-        function crearTablaVentas(data = null) {
-            let html = '<table class="sales-table"><thead><tr><th>Mes</th>';
-            DIAS.forEach(dia => {
-                html += `<th>${dia}</th>`;
-            });
-            html += '</tr></thead><tbody>';
-
-            MESES.forEach((mes, i) => {
-                html += `<tr><td><strong>${mes}</strong></td>`;
-                for (let j = 0; j < 5; j++) {
-                    const value = data ? data[i][j] : '';
-                    html += `<td><input type="number" min="0" value="${value}" data-mes="${i}" data-dia="${j}"></td>`;
-                }
-                html += '</tr>';
-            });
-            html += '</tbody></table>';
-            salesTableContainer.innerHTML = html;
-        }
-
-        function obtenerMatrizVentas() {
-            const inputs = salesTableContainer.querySelectorAll('input');
-            const matriz = Array.from({ length: 12 }, () => []);
-            
-            inputs.forEach(input => {
-                const mes = parseInt(input.dataset.mes);
-                const dia = parseInt(input.dataset.dia);
-                const valor = parseFloat(input.value) || 0;
-                matriz[mes][dia] = valor;
-            });
-            
-            return matriz;
-        }
-
-        async function analizarVentas() {
-            try {
-                const matriz = obtenerMatrizVentas();
-                loadingOverlay.classList.add('active');
-                
-                const response = await fetch(`${API_BASE}/ejercicio6/ejecutar`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ matriz })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    mostrarResultado(data.output);
-                } else {
-                    mostrarError(data.error);
-                }
-            } catch (error) {
-                mostrarError('Error de conexión: ' + error.message);
-            } finally {
-                loadingOverlay.classList.remove('active');
-            }
-        }
-
-        function mostrarResultado(output) {
-            const { ventaMinima, ventaMaxima, ventaTotal, ventasPorDia, estadisticas } = output;
-
-            let html = '<div class="success-result">';
-            
-            // Estadísticas principales
-            html += '<div class="stats-grid">';
-            html += `
-                <div class="stat-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <h4><i class="fas fa-dollar-sign"></i> Venta Total</h4>
-                    <p>$${ventaTotal}</p>
-                    <small>Total anual</small>
-                </div>
-                <div class="stat-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                    <h4><i class="fas fa-arrow-down"></i> Venta Mínima</h4>
-                    <p>$${ventaMinima.valor}</p>
-                    <small>${ventaMinima.mes} - ${ventaMinima.dia}</small>
-                </div>
-                <div class="stat-box" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                    <h4><i class="fas fa-arrow-up"></i> Venta Máxima</h4>
-                    <p>$${ventaMaxima.valor}</p>
-                    <small>${ventaMaxima.mes} - ${ventaMaxima.dia}</small>
-                </div>
-                <div class="stat-box" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                    <h4><i class="fas fa-chart-line"></i> Promedio Mensual</h4>
-                    <p>$${estadisticas.promedioMensual}</p>
-                    <small>Por mes</small>
-                </div>
-            `;
-            html += '</div>';
-
-            // Ventas por día
-            html += '<div class="day-sales">';
-            html += '<h4><i class="fas fa-calendar-week"></i> Ventas por Día de la Semana</h4>';
-            Object.entries(ventasPorDia).forEach(([dia, venta]) => {
-                const diaCapitalizado = dia.charAt(0).toUpperCase() + dia.slice(1);
-                html += `
-                    <div class="day-item">
-                        <strong>${diaCapitalizado}</strong>
-                        <span>${venta}</span>
-                    </div>
-                `;
-            });
-            html += '</div>';
-
-            // Estadísticas adicionales
-            html += '<div class="stats-grid">';
-            html += `
-                <div class="stat-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                    <h4><i class="fas fa-star"></i> Día con Más Ventas</h4>
-                    <p>${estadisticas.diaConMayoresVentas}</p>
-                </div>
-                <div class="stat-box" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
-                    <h4><i class="fas fa-calendar"></i> Mes con Más Ventas</h4>
-                    <p>${estadisticas.mesConMayoresVentas}</p>
-                </div>
-                <div class="stat-box" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
-                    <h4><i class="fas fa-percentage"></i> Promedio Diario</h4>
-                    <p>$${estadisticas.promedioDiario}</p>
-                </div>
-            `;
-            html += '</div>';
-
-            html += '</div>';
-            resultadoContainer.innerHTML = html;
-        }
-
-        function mostrarError(mensaje) {
-            resultadoContainer.innerHTML = `
-                <div class="error-result">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p>${mensaje}</p>
-                </div>
-            `;
-        }
-
-        function cargarEjemplo() {
-            crearTablaVentas(EJEMPLO_MATRIZ);
-        }
-
-        function limpiarTodo() {
-            crearTablaVentas();
-            resultadoContainer.innerHTML = `
-                <div class="placeholder">
-                    <i class="fas fa-chart-line"></i>
-                    <p>Ingresa las ventas y presiona "Analizar Ventas"</p>
-                </div>
-            `;
-        }
-    </script>
+    <script src="../src/js/ejercicio-template.js"></script>
+    <script>window.EJERCICIO_ID = 6;</script>
 </body>
 </html>

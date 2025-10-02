@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio 8 - Arreglos</title>
+    <title>Ejercicio 8 - Sistema de Recomendaciones</title>
     <link rel="stylesheet" href="../src/styles/main.css">
     <link rel="stylesheet" href="../src/styles/ejercicio.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -23,63 +23,343 @@
                     <span class="exercise-number">08</span>
                     Sistema de Recomendaciones
                 </h1>
-                <p class="exercise-subtitle">Algoritmo de filtrado colaborativo con machine learning y clustering</p>
+                <p class="exercise-subtitle">Algoritmo de filtrado colaborativo con machine learning</p>
             </div>
         </div>
     </header>
+
     <main class="main">
         <div class="container">
             <div class="exercise-layout">
                 <section class="input-panel">
                     <div class="panel-card">
                         <h3 class="panel-title">
-                            <i class="fas fa-keyboard"></i>
-                            Datos de Entrada
+                            <i class="fas fa-database"></i>
+                            Matriz de Calificaciones
                         </h3>
                         <div class="input-group">
-                            <label for="arrayInput" class="input-label">
-                                Ingresa los elementos del arreglo (separados por comas):
+                            <label for="matrizInput" class="input-label">
+                                Matriz de usuarios y calificaciones (separar filas con ; y elementos con ,):
                             </label>
-                            <textarea id="arrayInput" class="array-input" placeholder="Ejemplo: 1, 2, 3, 4, 5" rows="4"></textarea>
-                            <small class="input-hint">💡 Puedes ingresar números, texto o una mezcla. Ejemplo: "1, hello, 3, world, 5"</small>
+                            <textarea 
+                                id="matrizInput" 
+                                class="array-input" 
+                                placeholder="Ejemplo: 5,3,0,1; 4,0,0,1; 1,1,0,5; 1,0,0,4; 0,1,5,4" 
+                                rows="6">
+                            </textarea>
+                            <small class="input-hint">
+                                💡 Cada fila es un usuario, cada columna un producto. 0 = no calificado, 1-5 = calificación
+                            </small>
                         </div>
+
+                        <div class="input-group">
+                            <label for="usuarioInput" class="input-label">Usuario objetivo (índice):</label>
+                            <input 
+                                type="number" 
+                                id="usuarioInput" 
+                                class="form-input" 
+                                placeholder="0" 
+                                min="0" 
+                                value="0">
+                        </div>
+
                         <div class="action-buttons">
-                            <button id="ejecutarBtn" class="btn btn-primary"><i class="fas fa-play"></i>Ejecutar</button>
-                            <button id="limpiarBtn" class="btn btn-secondary"><i class="fas fa-trash"></i>Limpiar</button>
-                            <button id="ejemploBtn" class="btn btn-info"><i class="fas fa-lightbulb"></i>Ejemplo</button>
+                            <button id="ejecutarBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i>Generar Recomendaciones
+                            </button>
+                            <button id="limpiarBtn" class="btn btn-secondary">
+                                <i class="fas fa-trash"></i>Limpiar
+                            </button>
+                            <button id="ejemploBtn" class="btn btn-info">
+                                <i class="fas fa-lightbulb"></i>Ejemplo
+                            </button>
                         </div>
                     </div>
                 </section>
+
                 <section class="output-panel">
                     <div class="panel-card">
-                        <h3 class="panel-title"><i class="fas fa-chart-line"></i>Resultado</h3>
+                        <h3 class="panel-title">
+                            <i class="fas fa-chart-line"></i>
+                            Análisis y Recomendaciones
+                        </h3>
                         <div id="resultadoContainer" class="resultado-container">
                             <div class="placeholder">
-                                <i class="fas fa-play-circle"></i>
-                                <p>Presiona "Ejecutar" para ver el resultado</p>
+                                <i class="fas fa-brain"></i>
+                                <p>Presiona "Generar Recomendaciones" para ver el análisis</p>
                             </div>
                         </div>
                     </div>
                 </section>
             </div>
+
             <section class="description-section">
                 <div class="description-card">
-                    <h3><i class="fas fa-info-circle"></i>Descripción del Ejercicio</h3>
-                    <div id="descripcionContent" class="description-content">
-                        <p>Cargando descripción...</p>
+                    <h3><i class="fas fa-info-circle"></i>Descripción del Algoritmo</h3>
+                    <div class="description-content">
+                        <h4>Sistema de Recomendaciones con Filtrado Colaborativo</h4>
+                        <p>
+                            Este ejercicio implementa un sistema de recomendaciones que utiliza técnicas de machine learning
+                            para predecir las preferencias de los usuarios basándose en usuarios similares.
+                        </p>
+                        
+                        <div class="algoritmo-steps">
+                            <h5>Algoritmos utilizados:</h5>
+                            <ul>
+                                <li><strong>Coeficiente de Correlación de Pearson:</strong> Para medir similitud entre usuarios</li>
+                                <li><strong>K-Nearest Neighbors (k-NN):</strong> Para encontrar usuarios similares</li>
+                                <li><strong>Predicción Colaborativa:</strong> Para estimar calificaciones no dadas</li>
+                            </ul>
+                        </div>
+
+                        <div class="ejemplo-box">
+                            <h5><i class="fas fa-lightbulb"></i> Ejemplo de Uso</h5>
+                            <div class="ejemplo-content">
+                                <div class="ejemplo-item">
+                                    <strong>Entrada:</strong>
+                                    <code>Matriz: 5,3,0,1; 4,0,0,1; 1,1,0,5; 1,0,0,4; 0,1,5,4</code>
+                                    <code>Usuario objetivo: 0</code>
+                                </div>
+                                <div class="ejemplo-item">
+                                    <strong>Salida:</strong>
+                                    <p>Usuarios similares, predicciones de calificaciones y recomendaciones personalizadas</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
         </div>
     </main>
+
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-content">
             <div class="spinner"></div>
-            <p>Procesando...</p>
+            <p>Procesando algoritmo...</p>
         </div>
     </div>
+
     <script src="../src/js/api.js"></script>
-    <script src="../src/js/ejercicio-template.js"></script>
-    <script>window.EJERCICIO_ID = 8;</script>
+    <script>
+        // Variables globales
+        const matrizInput = document.getElementById('matrizInput');
+        const usuarioInput = document.getElementById('usuarioInput');
+        const ejecutarBtn = document.getElementById('ejecutarBtn');
+        const limpiarBtn = document.getElementById('limpiarBtn');
+        const ejemploBtn = document.getElementById('ejemploBtn');
+        const resultadoContainer = document.getElementById('resultadoContainer');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Event listeners
+        ejecutarBtn.addEventListener('click', ejecutarEjercicio);
+        limpiarBtn.addEventListener('click', limpiarCampos);
+        ejemploBtn.addEventListener('click', cargarEjemplo);
+
+        async function ejecutarEjercicio() {
+            try {
+                const matriz = parsearMatriz(matrizInput.value);
+                const usuarioObjetivo = parseInt(usuarioInput.value) || 0;
+
+                if (!matriz) {
+                    mostrarError('Por favor, ingresa una matriz válida');
+                    return;
+                }
+
+                if (usuarioObjetivo >= matriz.length || usuarioObjetivo < 0) {
+                    mostrarError('El usuario objetivo debe estar entre 0 y ' + (matriz.length - 1));
+                    return;
+                }
+
+                mostrarCargando(true);
+                
+                const resultado = await apiService.ejecutarEjercicio(8, {
+                    matriz: matriz,
+                    usuarioObjetivo: usuarioObjetivo
+                });
+                
+                mostrarResultado(resultado);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError('Error al ejecutar el algoritmo: ' + error.message);
+            } finally {
+                mostrarCargando(false);
+            }
+        }
+
+        function parsearMatriz(input) {
+            if (!input.trim()) return null;
+            
+            try {
+                const filas = input.split(';').map(fila => 
+                    fila.split(',').map(val => parseInt(val.trim()))
+                );
+                
+                // Validar que todas las filas tengan el mismo número de columnas
+                const columnas = filas[0].length;
+                if (!filas.every(fila => fila.length === columnas)) {
+                    throw new Error('Todas las filas deben tener el mismo número de columnas');
+                }
+                
+                return filas;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function mostrarResultado(resultado) {
+            if (resultado.success) {
+                const data = resultado.output;
+                
+                resultadoContainer.innerHTML = `
+                    <div class="resultado-success">
+                        <div class="resultado-header">
+                            <i class="fas fa-brain"></i>
+                            <h4>Análisis de Recomendaciones Completado</h4>
+                        </div>
+                        
+                        <div class="resultado-details">
+                            <div class="resultado-item">
+                                <strong>Matriz de Entrada (${data.dimensiones.usuarios} usuarios × ${data.dimensiones.productos} productos):</strong>
+                                <div class="matriz-display">
+                                    ${resultado.input.matriz.map((fila, i) => 
+                                        `<div class="fila-matriz ${i === resultado.input.usuarioObjetivo ? 'usuario-target' : ''}">
+                                            Usuario ${i}: [${fila.join(', ')}]
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="resultado-item">
+                                <strong>Usuarios Más Similares:</strong>
+                                <div class="similitudes">
+                                    ${data.usuariosSimilares.slice(0, 3).map(usuario => 
+                                        `<div class="usuario-similar">
+                                            Usuario ${usuario.usuario}: ${(usuario.similitud * 100).toFixed(1)}% similar
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="resultado-item">
+                                <strong>Predicciones de Calificaciones:</strong>
+                                <div class="predicciones">
+                                    ${Object.entries(data.predicciones).map(([producto, prediccion]) => 
+                                        `<div class="prediccion-item">
+                                            Producto ${producto}: ${prediccion.toFixed(2)} ⭐
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="resultado-item">
+                                <strong>Productos Recomendados:</strong>
+                                <div class="recomendaciones">
+                                    ${data.recomendaciones.slice(0, 5).map((rec, index) => 
+                                        `<div class="recomendacion-item">
+                                            #${index + 1}: Producto ${rec.producto} (${rec.puntuacion.toFixed(2)} pts)
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="resultado-message">
+                                <i class="fas fa-chart-line"></i>
+                                ${resultado.mensaje}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                mostrarError(resultado.error || 'Error desconocido');
+            }
+        }
+
+        function limpiarCampos() {
+            matrizInput.value = '';
+            usuarioInput.value = '0';
+            resultadoContainer.innerHTML = `
+                <div class="placeholder">
+                    <i class="fas fa-brain"></i>
+                    <p>Presiona "Generar Recomendaciones" para ver el análisis</p>
+                </div>
+            `;
+        }
+
+        function cargarEjemplo() {
+            matrizInput.value = '5,3,0,1; 4,0,0,1; 1,1,0,5; 1,0,0,4; 0,1,5,4';
+            usuarioInput.value = '0';
+        }
+
+        function mostrarCargando(mostrar) {
+            loadingOverlay.classList.toggle('show', mostrar);
+            ejecutarBtn.disabled = mostrar;
+        }
+
+        function mostrarError(mensaje) {
+            resultadoContainer.innerHTML = `
+                <div class="resultado-error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Error</h4>
+                    <p>${mensaje}</p>
+                </div>
+            `;
+        }
+    </script>
+
+    <style>
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-secondary);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .matriz-display .fila-matriz {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .matriz-display .usuario-target {
+            background: rgba(102, 126, 234, 0.1);
+            font-weight: bold;
+        }
+        
+        .similitudes, .predicciones, .recomendaciones {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .usuario-similar, .prediccion-item, .recomendacion-item {
+            padding: 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: var(--border-radius);
+            border-left: 3px solid var(--success-color);
+        }
+        
+        .algoritmo-steps ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .algoritmo-steps li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+    </style>
 </body>
 </html>

@@ -3,17 +3,14 @@ const Ejercicio6Service = require('../services/ejercicio6Service');
 class Ejercicio6Controller {
     static async ejecutar(req, res) {
         try {
-            const { matriz } = req.body;
-            
-            // Validar que se envíe una matriz
-            if (!matriz || !Array.isArray(matriz)) {
+            const { arreglo } = req.body;
+            if (!Array.isArray(arreglo)) {
                 return res.status(400).json({
                     success: false,
-                    error: 'El parámetro "matriz" debe ser un array válido (12 filas x 5 columnas)'
+                    error: 'El parámetro "arreglo" debe ser un array válido'
                 });
             }
-            
-            const resultado = Ejercicio6Service.ejecutar(matriz);
+            const resultado = Ejercicio6Service.ejecutar(arreglo);
             res.json(resultado);
         } catch (error) {
             res.status(500).json({

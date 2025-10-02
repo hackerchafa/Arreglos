@@ -3,14 +3,31 @@ const Ejercicio8Service = require('../services/ejercicio8Service');
 class Ejercicio8Controller {
     static async ejecutar(req, res) {
         try {
-            const { arreglo } = req.body;
-            if (!Array.isArray(arreglo)) {
+            // Debug logging
+            console.log('Ejercicio 8 - Body recibido:', JSON.stringify(req.body, null, 2));
+            
+            // Para ejercicio 8, esperamos matriz y usuarioObjetivo, no arreglo simple
+            const { arreglo, matriz, usuarioObjetivo } = req.body;
+            
+            let datosEntrada;
+            
+            if (matriz && typeof usuarioObjetivo === 'number') {
+                // Formato específico para sistema de recomendaciones
+                datosEntrada = {
+                    matriz: matriz,
+                    usuarioObjetivo: usuarioObjetivo
+                };
+            } else if (Array.isArray(arreglo)) {
+                // Formato de fallback (arreglo simple)
+                datosEntrada = arreglo;
+            } else {
                 return res.status(400).json({
                     success: false,
-                    error: 'El parámetro "arreglo" debe ser un array válido'
+                    error: 'Debe proporcionar "matriz" y "usuarioObjetivo" para el sistema de recomendaciones'
                 });
             }
-            const resultado = Ejercicio8Service.ejecutar(arreglo);
+            
+            const resultado = Ejercicio8Service.ejecutar(datosEntrada);
             res.json(resultado);
         } catch (error) {
             res.status(500).json({

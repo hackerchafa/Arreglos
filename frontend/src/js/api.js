@@ -3,7 +3,7 @@
  */
 class ApiService {
     constructor() {
-        this.baseUrl = 'http://localhost:3000/api';
+        this.baseUrl = 'http://localhost:3001/api';
     }
 
     /**
@@ -40,18 +40,32 @@ class ApiService {
     }
 
     /**
-     * Ejecuta un ejercicio específico con un arreglo de datos
+     * Ejecuta un ejercicio específico con un arreglo de datos o estructura especial
      * @param {number} ejercicioId - ID del ejercicio
-     * @param {Array} arreglo - Arreglo de datos para procesar
+     * @param {Array|Object} datos - Datos para procesar
      */
-    async ejecutarEjercicio(ejercicioId, arreglo) {
+    async ejecutarEjercicio(ejercicioId, datos) {
         try {
+            let body;
+            
+            // Para ejercicios específicos con formato especial
+            if (ejercicioId === 8 && datos && typeof datos === 'object' && datos.matriz) {
+                // Ejercicio 8: Sistema de recomendaciones
+                body = JSON.stringify(datos);
+            } else if (ejercicioId === 9 && Array.isArray(datos)) {
+                // Ejercicio 9: Pathfinding (matriz de laberinto)
+                body = JSON.stringify({ arreglo: datos });
+            } else {
+                // Formato estándar para otros ejercicios
+                body = JSON.stringify({ arreglo: datos });
+            }
+            
             const response = await fetch(`${this.baseUrl}/ejercicio${ejercicioId}/ejecutar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ arreglo })
+                body: body
             });
             
             if (!response.ok) {

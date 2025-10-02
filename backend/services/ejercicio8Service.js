@@ -8,11 +8,26 @@ class Ejercicio8Service {
     
     /**
      * Sistema de recomendaciones avanzado
-     * @param {Array} calificaciones - Matriz de calificaciones [usuario][producto] = rating
+     * @param {Object|Array} entrada - Datos de entrada (matriz y usuario objetivo o matriz simple)
      * @returns {Object} - Sistema de recomendaciones completo
      */
-    static ejecutar(calificaciones) {
+    static ejecutar(entrada) {
         try {
+            let calificaciones, usuarioObjetivo;
+            
+            // Determinar el formato de entrada
+            if (entrada && typeof entrada === 'object' && entrada.matriz && Array.isArray(entrada.matriz)) {
+                // Formato específico: {matriz: [[...]], usuarioObjetivo: 0}
+                calificaciones = entrada.matriz;
+                usuarioObjetivo = entrada.usuarioObjetivo || 0;
+            } else if (Array.isArray(entrada)) {
+                // Formato de fallback: matriz directa
+                calificaciones = entrada;
+                usuarioObjetivo = 0;
+            } else {
+                throw new Error('Debe proporcionar una matriz de calificaciones válida');
+            }
+
             // Validar entrada
             if (!Array.isArray(calificaciones) || calificaciones.length === 0) {
                 throw new Error('Debe proporcionar una matriz de calificaciones válida');
@@ -52,10 +67,26 @@ class Ejercicio8Service {
             // Análisis de clusters de usuarios similares
             const clusters = this.analizarClusters(similitudes, numUsuarios);
 
+            // Validar usuario objetivo
+            if (usuarioObjetivo >= numUsuarios || usuarioObjetivo < 0) {
+                usuarioObjetivo = 0; // Valor por defecto
+            }
+
+            // Generar recomendaciones específicas para el usuario objetivo
+            const usuariosSimilares = this.encontrarUsuariosSimilares(similitudes, usuarioObjetivo, 3);
+            const predicciones = this.predecirCalificaciones(matriz, similitudes, usuarioObjetivo);
+            const recomendacionesEspecificas = this.generarRecomendacionesEspecificas(predicciones, matriz[usuarioObjetivo]);
+
             const resultado = {
-                matriz: matriz,
+                dimensiones: {
+                    usuarios: numUsuarios,
+                    productos: numProductos
+                },
+                usuariosSimilares: usuariosSimilares,
+                predicciones: predicciones,
+                recomendaciones: recomendacionesEspecificas,
                 similitudes: similitudes,
-                recomendaciones: recomendaciones,
+                recomendacionesGenerales: recomendaciones,
                 metricas: metricas,
                 clusters: clusters,
                 estadisticas: {
@@ -68,9 +99,9 @@ class Ejercicio8Service {
 
             return {
                 success: true,
-                input: calificaciones,
+                input: { matriz: matriz, usuarioObjetivo: usuarioObjetivo },
                 output: resultado,
-                mensaje: `Sistema de recomendaciones generado: ${numUsuarios} usuarios, ${numProductos} productos`
+                mensaje: `Sistema de recomendaciones generado para usuario ${usuarioObjetivo}: ${numUsuarios} usuarios, ${numProductos} productos`
             };
 
         } catch (error) {
@@ -323,6 +354,80 @@ class Ejercicio8Service {
         }
 
         return count > 0 ? Math.round((suma / count) * 100) / 100 : 0;
+    }
+
+    /**
+     * Encuentra los usuarios más similares a un usuario objetivo
+     */
+    static encontrarUsuariosSimilares(similitudes, usuarioObjetivo, limite = 3) {
+        const usuarios = [];
+        
+        for (let i = 0; i < similitudes[usuarioObjetivo].length; i++) {
+            if (i !== usuarioObjetivo) {
+                usuarios.push({
+                    usuario: i,
+                    similitud: similitudes[usuarioObjetivo][i]
+                });
+            }
+        }
+        
+        return usuarios
+            .sort((a, b) => b.similitud - a.similitud)
+            .slice(0, limite);
+    }
+
+    /**
+     * Predice calificaciones para productos no evaluados por el usuario objetivo
+     */
+    static predecirCalificaciones(matriz, similitudes, usuarioObjetivo) {
+        const predicciones = {};
+        const usuarioCalificaciones = matriz[usuarioObjetivo];
+        
+        for (let producto = 0; producto < usuarioCalificaciones.length; producto++) {
+            if (usuarioCalificaciones[producto] === 0) { // No calificado
+                let sumaPonderada = 0;
+                let sumaSimilitudes = 0;
+                
+                for (let otroUsuario = 0; otroUsuario < matriz.length; otroUsuario++) {
+                    if (otroUsuario !== usuarioObjetivo && matriz[otroUsuario][producto] > 0) {
+                        const similitud = similitudes[usuarioObjetivo][otroUsuario];
+                        sumaPonderada += similitud * matriz[otroUsuario][producto];
+                        sumaSimilitudes += Math.abs(similitud);
+                    }
+                }
+                
+                if (sumaSimilitudes > 0) {
+                    predicciones[producto] = sumaPonderada / sumaSimilitudes;
+                }
+            }
+        }
+        
+        return predicciones;
+    }
+
+    /**
+     * Genera recomendaciones específicas basadas en las predicciones
+     */
+    static generarRecomendacionesEspecificas(predicciones, calificacionesUsuario) {
+        const recomendaciones = [];
+        
+        Object.entries(predicciones).forEach(([producto, puntuacion]) => {
+            recomendaciones.push({
+                producto: parseInt(producto),
+                puntuacion: puntuacion,
+                confianza: this.calcularConfianza(puntuacion)
+            });
+        });
+        
+        return recomendaciones.sort((a, b) => b.puntuacion - a.puntuacion);
+    }
+
+    /**
+     * Calcula la confianza de una predicción
+     */
+    static calcularConfianza(puntuacion) {
+        // Simple: mayor puntuación = mayor confianza
+        return Math.min(puntuacion / 5, 1);
     }
 
     /**

@@ -3,7 +3,7 @@ const cors = require('cors');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors());
@@ -39,8 +39,8 @@ app.get('/api/ejercicios', (req, res) => {
         { id: 2, titulo: 'Ejercicio 2', descripcion: 'Descripción del ejercicio 2', ruta: '/ejercicio2.html' },
         { id: 3, titulo: 'Ejercicio 3', descripcion: 'Descripción del ejercicio 3', ruta: '/ejercicio3.html' },
         { id: 4, titulo: 'Ejercicio 4', descripcion: 'Descripción del ejercicio 4', ruta: '/ejercicio4.html' },
-        { id: 5, titulo: 'Matriz 5x10 - Sumas y Promedios', descripcion: 'Genera matriz aleatoria y calcula sumas/promedios por filas y columnas', ruta: '/ejercicio5.html' },
-        { id: 6, titulo: 'Análisis de Ventas Mensuales', descripcion: 'Analiza ventas anuales: mínima, máxima, total y ventas por día de la semana', ruta: '/ejercicio6.html' },
+        { id: 5, titulo: 'Ejercicio 5', descripcion: 'Descripción del ejercicio 5', ruta: '/ejercicio5.html' },
+        { id: 6, titulo: 'Ejercicio 6', descripcion: 'Descripción del ejercicio 6', ruta: '/ejercicio6.html' },
         { id: 7, titulo: 'Análisis de Calificaciones', descripcion: 'Sistema completo de análisis académico con estadísticas avanzadas', ruta: '/ejercicio7.html' },
         { id: 8, titulo: 'Sistema de Recomendaciones', descripcion: 'Algoritmo de filtrado colaborativo con machine learning y clustering', ruta: '/ejercicio8.html' },
         { id: 9, titulo: 'Pathfinding A* en Laberintos', descripcion: 'Algoritmo A-star para encontrar rutas óptimas con análisis topológico', ruta: '/ejercicio9.html' }

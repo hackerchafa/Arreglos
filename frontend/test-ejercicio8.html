@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Ejercicio 8</title>
+</head>
+<body>
+    <h1>Test Debug Ejercicio 8</h1>
+    <button onclick="testEjercicio8()">Test Ejercicio 8</button>
+    <div id="result"></div>
+
+    <script>
+        async function testEjercicio8() {
+            try {
+                const datos = {
+                    matriz: [[5,3,0,1],[4,0,0,1],[1,1,0,5]],
+                    usuarioObjetivo: 0
+                };
+                
+                console.log('Enviando datos:', datos);
+                
+                const response = await fetch('http://localhost:3001/api/ejercicio8/ejecutar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('Response data:', result);
+                
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
